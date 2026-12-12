@@ -1,0 +1,31 @@
+[package]
+name = "wbmc"
+version = "0.1.0"
+edition = "2021"
+description = "WebAssembly-to-C translator for ESBMC-based bounded model checking"
+
+[[bin]]
+name = "wbmc"
+path = "src/main.rs"
+
+[[bin]]
+name = "counterexample-replay"
+path = "src/counterexample_replay/replay_driver.rs"
+
+[dependencies]
+walrus = "0.26.1"
+anyhow = "1"
+petgraph = { version = "=0.8.3", default-features = false, features = ["std", "graphmap"] }
+regex = "=1.12.3"
+tempfile = "=3.27.0"
+clap = { version = "4", features = ["derive"] }
+wat = "1.252.0"
+serde_json = "1"
+shlex = "=2.0.1"
+subprocess = "=1.2.1"
+serde = { version = "1", features = ["derive"] }
+derive_generic_visitor = "=1.0.1"
+genco = "=0.19.0"
+strum = { version = "=0.28.0", features = ["derive"] }
+indexmap = "=2.14.0"
+which = "=8.0.6"
